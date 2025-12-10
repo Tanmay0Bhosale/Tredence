@@ -1,73 +1,103 @@
-# React + TypeScript + Vite
+# HR Workflow Designer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete React + React Flow prototype for HR admins to visually create, configure, and test HR workflows (onboarding, approvals, tasks, etc.).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Core Functionality
 
-## React Compiler
+- **Workflow Canvas**: Drag-and-drop canvas built with React Flow v11+
+- **Node Types**:
+  - Start Node
+  - Task Node
+  - Approval Node
+  - Automated Step Node
+  - End Node
+- **Node Configuration**: Dynamic forms for each node type with type-specific fields
+- **Workflow Validation**: Validates workflow structure (start/end nodes, cycles, connections)
+- **Workflow Testing**: Sandbox panel to simulate and test workflows
+- **Mock API**: Simple async mock API for automations and simulation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Node Configuration
 
-## Expanding the ESLint configuration
+- **Start Node**: Title, metadata (key-value pairs)
+- **Task Node**: Title, description, assignee, due date, custom fields
+- **Approval Node**: Title, approver role, auto-approve threshold
+- **Automated Step Node**: Title, action selection, dynamic parameters
+- **End Node**: Title, message, summary flag
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite
+- React Flow v11+ (@xyflow/react)
+- TailwindCSS
+- Mock API (simple async functions)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### Build
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```
+src/
+  components/
+    Canvas/          # React Flow canvas component
+    Nodes/           # Custom node components
+    NodeForms/       # Node configuration forms
+    Sidebar/         # Draggable node sidebar
+    EditingPanel/    # Node editing panel
+    Sandbox/         # Workflow testing panel
+  hooks/
+    useWorkflow.ts   # Main workflow state management hook
+  types/
+    workflow.ts      # TypeScript type definitions
+  api/
+    mockApi.ts       # Mock API functions
+  utils/
+    validation.ts    # Workflow validation logic
+```
+
+## Usage
+
+1. **Add Nodes**: Drag nodes from the sidebar onto the canvas, or click to add at center
+2. **Connect Nodes**: Click and drag from a node's handle to another node
+3. **Edit Nodes**: Click on a node to open the editing panel on the right
+4. **Delete Nodes**: Select a node and click "Delete" in the editing panel, or use keyboard delete
+5. **Test Workflow**: Click "Test Workflow" button to open the sandbox and simulate execution
+
+## Mock API
+
+The application includes a mock API with the following endpoints:
+
+- `GET /automations` - Returns available automation actions
+- `POST /simulate` - Simulates workflow execution
+
+These are implemented as simple async functions in `src/api/mockApi.ts`.
+
+## Validation
+
+The workflow validator checks for:
+- Presence of start and end nodes
+- Single start node constraint
+- Cycle detection
+- Isolated nodes
+- Connection validation
